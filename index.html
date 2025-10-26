@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <style>
+        body {
+            background-image: url('images/hospital.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Logo style */
+        .logo-container {
+            margin-top: 20px;
+        }
+
+        .logo-container img {
+            width: 300px; 
+            height: 300px; 
+            border-radius: 50%;
+            object-fit: cover; 
+            border: 5px solid transparent; 
+            animation: glowing 1.5s infinite alternate;
+        }
+
+        @keyframes glowing {
+            0% {
+                box-shadow: 0 0 5px 2px red, 0 0 10px 2px orange, 0 0 15px 2px yellow;
+            }
+            25% {
+                box-shadow: 0 0 5px 2px green, 0 0 10px 2px blue, 0 0 15px 2px purple;
+            }
+            50% {
+                box-shadow: 0 0 5px 2px cyan, 0 0 10px 2px magenta, 0 0 15px 2px white;
+            }
+            75% {
+                box-shadow: 0 0 5px 2px blue, 0 0 10px 2px green, 0 0 15px 2px pink;
+            }
+            100% {
+                box-shadow: 0 0 5px 2px yellow, 0 0 10px 2px red, 0 0 15px 2px orange;
+            }
+        }
+
+        h1 {
+            color: greenyellow;
+            font-size: 50px;
+            margin-top: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: nowrap;
+            gap: 15px;
+        }
+
+        .button {
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            text-decoration: none;
+            text-align: center;
+            width: 160px;
+        }
+
+        .button:hover {
+            opacity: 0.8;
+        }
+
+        .button.admin {
+            background-color: #dc3545; /* Red for Admin Login */
+        }
+
+        /* Purple buttons for Doctor, Patient, Insurance, Payment, Prescription */
+        .button.doctor,
+        .button.patient,
+        .button.insurance,
+        .button.payment,
+        .button.prescription {
+            background-color: #6a0dad; /* Purple color */
+        }
+
+        .button.contact {
+            background-color: green; /* Green color for Contact Us */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .button.contact:hover {
+            background-color: #0056b3;
+        }
+
+        .button .phone-icon {
+            margin-right: 8px;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-button {
+            background-color: #007bff; 
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            text-decoration: none;
+            text-align: center;
+            width: 160px;
+        }
+
+        .dropdown-button:hover {
+            background-color: #0056b3;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #1E90FF;
+            min-width: 160px;
+            z-index: 1;
+            padding: 10px 0;
+            border-radius: 5px;
+            text-align: left;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            background-color: #6a0dad; /* Purple color for dropdown buttons */
+        }
+
+        .dropdown-content a:hover {
+            background-color: #4682B4;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .vertical-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .marquee-container {
+            background-color: #4CAF50;
+            padding: 10px 0;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px solid #fff;
+            width: 100%;
+        }
+
+        marquee {
+            font-size: 20px;
+            color: yellow;
+            width: 100%;
+        }
+
+        .founder-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 80px;
+            width: 100%;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .founder-label {
+            color: #FFD700;
+            font-size: 24px;
+            text-align: center;
+            padding: 5px;
+            margin-bottom: 10px;
+            border: 2px solid white;
+            border-radius: 5px;
+            background-color: #2E8B57;
+            width: 100%;
+            margin-top: 0;
+        }
+
+        .image-box {
+            position: relative;
+            text-align: center;
+            width: 18%;
+        }
+
+        .image-box img {
+            width: 60%;
+            height: auto;
+            border-radius: 50%;
+        }
+
+        .image-text {
+            color: #FFD700; 
+            font-size: 14px; 
+            margin-top: 10px;
+        }
+
+        .founder-label {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 5px 15px;
+            background-color: #2E8B57;
+            color: #FFD700;
+            font-size: 18px;
+            border-radius: 10px;
+            width: fit-content;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Logo Section -->
+        <div class="logo-container">
+            <img src="images/logo.png" alt="Hospital Logo">
+        </div>
+
+        <h1>Hospital Management System</h1>
+
+        <div class="marquee-container">
+            <marquee scrollamount="5">
+                ত্রিরত্ন হেলথকেয়ার হসপিটালে ২৪/৭ জরুরি সেবা, বিশেষজ্ঞ ডাক্তারদের পরামর্শ, উন্নত মানের ডায়াগনস্টিক সুবিধা এবং আধুনিক চিকিৎসা প্রযুক্তি পাওয়া যায়। স্বাস্থ্যসেবায় আমরা আপনার পাশে আছি। যোগাযোগ করুন: ০১৬১১-৬৩১৭০৬,০১৬৪৩-৭৬৫০০৭,০১৯৯২-৪৩৩৫১৬
+            </marquee>
+        </div>
+
+        <div class="button-container">
+            <a href="login.php" class="admin-button button admin">Admin Login</a>
+            <a href="doctor_page.php" class="button doctor">Doctor</a>
+            <a href="patient_page.php" class="button patient">Patient</a>
+            <a href="insurance_page.php" class="button insurance">Insurance</a>
+            <a href="payment_page.php" class="button payment">Payment</a>
+            <a href="prescription_page.php" class="button prescription">Prescription</a>
+            <!-- Contact Us Button with Phone Emoji -->
+            <a href="contact_us.php" class="button contact">
+                <span class="phone-icon">📞</span>Contact Us
+            </a>
+        </div>
+
+        <div class="vertical-container">
+            <div class="dropdown">
+                <a href="javascript:void(0)" class="dropdown-button">Our Services</a>
+                <div class="dropdown-content">
+                    <a href="nurse_page.php" class="button">Nurse Info</a>
+                    <a href="treatment_page.php" class="button">Treatment</a>
+                    <a href="ward_page.php" class="button">Ward</a>
+                    <a href="room_page.php" class="button">Room</a>
+                    <a href="pharmacy.php" class="button">Pharmacy</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Founder Section -->
+    <div class="founder-container">
+        <div class="image-box">
+            <div class="founder-label">Founder:</div>
+            <img src="images/image1.jpg" alt="Image 1">
+            <div class="image-text">Joya Rani Saha</div>
+            <div class="image-text">Ph: 01992433516</div>
+        </div>
+
+        <div class="image-box">
+            <div class="founder-label">Founder:</div>
+            <img src="images/image2.jpg" alt="Image 2">
+            <div class="image-text">Rawnak Mahzabin Jyoti</div>
+            <div class="image-text">Ph: 01643765007</div>
+        </div>
+
+        <div class="image-box">
+            <div class="founder-label">Founder:</div>
+            <img src="images/image3.jpg" alt="Image 3">
+            <div class="image-text">Takia Yasmin</div>
+            <div class="image-text">Ph: 01611631706</div>
+        </div>
+    </div>
+
+</body>
+</html>
